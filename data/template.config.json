@@ -1,0 +1,39 @@
+{
+  "canvas": { "lowW": 270, "lowH": 480, "scale": 4, "outW": 1080, "outH": 1920 },
+  "safeZone": { "x1": 17, "y1": 68, "x2": 253, "y2": 312 },
+  "branding": {
+    "header": "DECEMBOY",
+    "dateTag": "DEC 2026",
+    "estTag": "EST. 2004",
+    "tvName": "BRAM·TV",
+    "consoleName": "BRAM BOY COLOR",
+    "maker": "FARELL·LAB",
+    "playerName": "BRAM",
+    "age": 22
+  },
+  "templates": {
+    "bramtv": {
+      "label": "BRAM·TV",
+      "slots": [
+        { "id": "CAM 01", "x": 38, "y": 104, "w": 92, "h": 72 },
+        { "id": "CAM 02", "x": 140, "y": 104, "w": 92, "h": 72 },
+        { "id": "CAM 03", "x": 38, "y": 182, "w": 92, "h": 72 },
+        { "id": "CAM 04", "x": 140, "y": 182, "w": 92, "h": 72 }
+      ]
+    },
+    "bramboy": {
+      "label": "BRAM BOY",
+      "slots": [
+        { "id": "SLIDE", "x": 42, "y": 98, "w": 186, "h": 112 }
+      ]
+    },
+    "questlog": {
+      "label": "QUEST LOG",
+      "slots": [
+        { "id": "P1", "x": 32, "y": 114, "w": 56, "h": 48 },
+        { "id": "P2", "x": 32, "y": 168, "w": 56, "h": 48 },
+        { "id": "P3", "x": 32, "y": 222, "w": 56, "h": 48 }
+      ]
+    }
+  }
+}

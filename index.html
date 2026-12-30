@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2A2139" />
+  <title>Quest: Nyari Naqi — HBD Bram (22)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/phone.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/handheld.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top-right floating audio mute button -->
+    <button id="mute-btn" class="floating-mute" aria-label="Mute atau Unmute Audio" title="Suara">
+      <span id="mute-icon">♪</span>
+    </button>
+
+    <!-- SCENE 0: Customize Character (Avatar Bram) -->
+    <section id="scene-customize" class="scene hidden" aria-label="Kustomisasi Karakter Bram">
+      <div class="custom-card">
+        <div class="custom-badge">AVATAR BRAM • 22 THN</div>
+        <h1 class="custom-title">Setelan Awal</h1>
+        <p class="custom-sub">pilih tampilan bram dulu sebelum masuk.</p>
+
+        <div class="custom-preview-wrap">
+          <canvas id="customize-preview" width="120" height="144"></canvas>
+        </div>
+
+        <div class="custom-controls">
+          <div class="custom-row">
+            <span class="custom-label">Rambut</span>
+            <div class="custom-opts" data-group="hair"></div>
+          </div>
+          <div class="custom-row">
+            <span class="custom-label">Aksesoris</span>
+            <div class="custom-opts" data-group="acc"></div>
+          </div>
+          <div class="custom-row">
+            <span class="custom-label">Baju</span>
+            <div class="custom-opts" data-group="shirt"></div>
+          </div>
+          <div class="custom-row">
+            <span class="custom-label">Ekspresi</span>
+            <div class="custom-opts" data-group="expr"></div>
+          </div>
+        </div>
+
+        <button id="btn-start-phone" class="pixel-btn primary-btn">Masuk</button>
+      </div>
+    </section>
+
+    <!-- SCENE 1: Homescreen HP & Chat Misteri -->
+    <section id="scene-phone" class="scene hidden" aria-label="Layar HP">
+      <!-- Homescreen -->
+      <div id="phone-home" class="phone-screen">
+        <div class="status-bar">
+          <span class="status-time" id="status-time">21:47</span>
+          <span class="status-icons">5G • 84%</span>
+        </div>
+
+        <div class="home-clock">
+          <div class="clock-big" id="clock-big">21:47</div>
+          <div class="clock-date">Selasa, 29 Desember 2026</div>
+        </div>
+
+        <!-- Incoming Notification Banner -->
+        <button id="notif-banner" class="notif-banner hidden" type="button">
+          <div class="notif-avatar">F</div>
+          <div class="notif-body">
+            <div class="notif-top">
+              <span class="notif-sender">Farell</span>
+              <span class="notif-time">baru saja</span>
+            </div>
+            <div class="notif-text" id="notif-text">eh naqi kok tbtb ilang ya, centang 1 smua, udah berjam2</div>
+          </div>
+        </button>
+
+        <div class="home-hint" id="home-hint">tunggu bentar...</div>
+
+        <div class="home-dock">
+          <div class="dock-icon"><span>☎</span></div>
+          <div class="dock-icon active"><span>💬</span></div>
+          <div class="dock-icon"><span>📷</span></div>
+          <div class="dock-icon"><span>♪</span></div>
+        </div>
+      </div>
+
+      <!-- Chat Screen -->
+      <div id="phone-chat" class="phone-screen hidden">
+        <div class="status-bar chat-status">
+          <span class="status-time">21:48</span>
+          <span class="status-icons">5G • 83%</span>
+        </div>
+        <div class="chat-header">
+          <div class="chat-avatar">F</div>
+          <div class="chat-meta">
+            <div class="chat-name">Farell</div>
+            <div class="chat-sub" id="chat-status">online</div>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+        <div id="chat-typing" class="typing-indicator hidden">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div id="chat-choices" class="chat-choices hidden"></div>
+
+        <div id="chat-footer-action" class="chat-footer-action hidden">
+          <button id="btn-leave-house" class="leave-house-btn" type="button">
+            Keluar Rumah →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: Persistent BRAM BOY COLOR Handheld Shell (Game + Photobooth) -->
+    <section id="scene-game" class="scene hidden" aria-label="BRAM BOY COLOR">
+      <div class="gbc-top-shell">
+        <div class="gbc-bezel">
+          <div class="gbc-power-led">PWR</div>
+          <div class="gbc-screen">
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Minimal HUD inside LCD -->
+            <div id="game-hud" class="game-hud">
+              <div class="hud-pill"><span class="hud-coin">●</span> <span id="hud-coins">0</span></div>
+              <div class="hud-stage" id="hud-stage">STAGE 1</div>
+              <div class="hud-pill hud-clue"><span>✦</span> <span id="hud-clues">0/2</span></div>
+            </div>
+
+            <!-- Toast / Clue Banner -->
+            <div id="game-toast" class="game-toast hidden"></div>
+
+            <!-- Subtle Flash Overlay for Reveal & Camera -->
+            <div id="reveal-flash" class="reveal-flash hidden"></div>
+
+            <!-- Dialog Box -->
+            <div id="dialog-box" class="dialog-box hidden" role="dialog" aria-live="polite" style="bottom: 8px;">
+              <div class="dialog-portrait-wrap">
+                <canvas id="dialog-portrait" width="48" height="48"></canvas>
+              </div>
+              <div class="dialog-content">
+                <div class="dialog-name" id="dialog-name">Bram</div>
+                <div class="dialog-text" id="dialog-text"></div>
+                <div class="dialog-next" id="dialog-next">tap / A ▾</div>
+              </div>
+            </div>
+
+            <!-- Big Reveal Portrait Modal (Farell full makeup) -->
+            <div id="reveal-overlay" class="reveal-overlay hidden">
+              <div class="reveal-frame">
+                <canvas id="reveal-portrait" width="64" height="64"></canvas>
+                <div class="reveal-caption" id="reveal-caption"></div>
+                <div class="reveal-sub" id="reveal-sub">tekan B / A / tap untuk lanjut</div>
+              </div>
+            </div>
+
+            <!-- In-Screen Photobooth Quest Mode -->
+            <div id="photobooth-overlay" class="photobooth-overlay hidden">
+              <div class="pb-header">
+                <span id="pb-cam-label">CAM 01</span>
+                <span class="pb-rec">● REC</span>
+              </div>
+              <div class="pb-viewfinder">
+                <video id="pb-video" autoplay playsinline muted class="mirrored"></video>
+                <img id="pb-preview-img" class="hidden" alt="Preview" />
+                <div id="pb-countdown" class="hidden"></div>
+                <div id="pb-saved-badge" class="hidden">SAVED!</div>
+              </div>
+              <div class="pb-filter-bar">
+                <span>◀▶ <span id="pb-filter-name">Retro Pixel</span></span>
+              </div>
+              <div class="pb-controls-legend">
+                <span class="pb-pill-a">A: JEPRET</span>
+                <span class="pb-pill-b">B: FLIP KAMERA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gbc-brand-row">
+            <span class="gbc-brand-main">BRAM BOY </span><span class="gbc-c">C</span><span class="gbc-o1">O</span><span class="gbc-l">L</span><span class="gbc-o2">O</span><span class="gbc-r">R</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Yellow Body with Physical Controls -->
+      <div class="gbc-bottom-shell">
+        <div class="gbc-oval-badge">FARELL·LAB</div>
+
+        <div class="gbc-controls-row">
+          <div class="gbc-dpad" aria-label="D-Pad">
+            <button id="btn-up" class="dpad-btn dpad-up" type="button" aria-label="Atas">▲</button>
+            <button id="btn-down" class="dpad-btn dpad-down" type="button" aria-label="Bawah">▼</button>
+            <button id="btn-left" class="dpad-btn dpad-left" type="button" aria-label="Kiri">◀</button>
+            <button id="btn-right" class="dpad-btn dpad-right" type="button" aria-label="Kanan">▶</button>
+            <div class="dpad-center"></div>
+          </div>
+
+          <div class="gbc-ab-cluster" aria-label="Tombol Aksi">
+            <button id="btn-a" class="ab-btn btn-a" type="button" aria-label="Tombol A (Lompat / Jepret)">A</button>
+            <button id="btn-b" class="ab-btn btn-b" type="button" aria-label="Tombol B (Interaksi / Flip)">B</button>
+          </div>
+        </div>
+
+        <div class="gbc-bottom-meta">
+          <span class="gbc-pill-hint">A: LOMPAT / OK</span>
+          <span class="gbc-pill-hint">B: INTERAKSI</span>
+        </div>
+
+        <div class="gbc-speaker" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Ending BRAM BOY Pixel-Art IG Story (1080x1920) -->
+    <section id="scene-ending" class="scene hidden" aria-label="Kartu Ulang Tahun IG Story">
+      <div class="ending-wrap">
+        <div class="ending-header">
+          <div class="ending-badge">QUEST CLEAR • LVL 22</div>
+          <h2 class="ending-title">BRAM BOY EDITION</h2>
+          <p class="ending-sub">270×480 di-upscale 4× tajam ke 1080×1920 (zona aman IG).</p>
+        </div>
+
+        <div class="card-preview-frame">
+          <canvas id="ig-card-canvas" width="1080" height="1920"></canvas>
+        </div>
+
+        <div class="tpl-toggles">
+          <label><input type="checkbox" id="toggle-crt" checked /> Filter Pixel / CRT</label>
+        </div>
+
+        <div id="export-progress-wrap" class="export-progress-wrap hidden">
+          <div id="export-progress-bar" class="export-progress-bar"></div>
+        </div>
+
+        <div class="ending-actions">
+          <button id="btn-export-mp4" class="pixel-btn primary-btn" type="button">Export Video MP4 (7 dtk)</button>
+          <button id="btn-replay" class="pixel-btn ghost-btn" type="button">Main Lagi</button>
+        </div>
+        <p id="share-feedback" class="share-feedback hidden"></p>
+      </div>
+    </section>
+
+    <!-- Transition Wipe -->
+    <div id="iris-wipe" class="iris-wipe hidden"></div>
+  </div>
+
+  <script type="module" src="js/main.js?v=2"></script>
+</body>
+</html>

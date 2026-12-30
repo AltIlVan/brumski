@@ -1,0 +1,528 @@
+/* ---------- SHARED PIXEL BUTTONS ---------- */
+.pixel-btn {
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.primary-btn {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.secondary-btn {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.ghost-btn {
+  background: transparent;
+  color: var(--cream);
+  border-color: rgba(247, 241, 229, 0.4);
+  box-shadow: none;
+}
+
+/* ---------- CUSTOMIZE SCENE ---------- */
+#scene-customize {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(180deg, #3A2E4D 0%, #2A2139 55%, #1F1824 100%);
+  overflow-y: auto;
+}
+
+.custom-card {
+  width: 100%;
+  max-width: 400px;
+  background: #332944;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 8px 0 var(--ink);
+  text-align: center;
+}
+
+.custom-badge {
+  display: inline-block;
+  font-family: "Silkscreen", monospace;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--sunset);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.custom-title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 28px;
+  margin: 8px 0 2px;
+  color: var(--cream);
+}
+
+.custom-sub {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 14px;
+  margin: 0 0 12px;
+  color: rgba(247, 241, 229, 0.75);
+}
+
+.custom-preview-wrap {
+  width: 136px;
+  height: 156px;
+  margin: 0 auto 10px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 65%, rgba(246, 200, 159, 0.25), transparent 65%),
+    #251D33;
+  display: grid;
+  place-items: center;
+}
+
+.custom-photo-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.photo-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sky);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.photo-clear-btn {
+  background: var(--pink);
+  color: var(--cream);
+  font-weight: 700;
+}
+
+#customize-preview {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.custom-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.custom-label {
+  font-family: "Silkscreen", monospace;
+  font-size: 11px;
+  color: rgba(247, 241, 229, 0.85);
+  min-width: 72px;
+}
+
+.custom-opts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.opt-btn {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  background: #4A3F6B;
+  color: var(--cream);
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.opt-btn.selected {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#btn-start-phone {
+  width: 100%;
+}
+
+/* ---------- GAME SCENE ---------- */
+#scene-game {
+  background: var(--plum);
+  touch-action: none;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.game-hud {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.hud-pill {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: rgba(31, 24, 36, 0.82);
+  color: var(--cream);
+  font-family: "Silkscreen", monospace;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-coin {
+  color: var(--gold);
+}
+
+.hud-clue {
+  color: #F6C89F;
+}
+
+.hud-stage {
+  font-family: "Silkscreen", monospace;
+  font-size: 11px;
+  color: var(--cream);
+  text-shadow: 0 2px 0 var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.game-toast {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(90vw, 380px);
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  z-index: 35;
+  text-align: center;
+  box-shadow: 0 4px 0 var(--ink);
+  pointer-events: none;
+}
+
+.reveal-flash {
+  position: absolute;
+  inset: 0;
+  background: #FFF3C4;
+  z-index: 50;
+  pointer-events: none;
+  animation: flashFade 0.65s ease-out forwards;
+}
+
+@keyframes flashFade {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+/* Dialog Box */
+.dialog-box {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: max(126px, calc(116px + env(safe-area-inset-bottom)));
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #2B2238;
+  box-shadow: 0 6px 0 var(--ink);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 40;
+  cursor: pointer;
+}
+
+.dialog-portrait-wrap {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #403454;
+  display: grid;
+  place-items: center;
+}
+
+#dialog-portrait {
+  width: 60px;
+  height: 60px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.dialog-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialog-name {
+  font-family: "Silkscreen", monospace;
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.dialog-text {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+.dialog-next {
+  font-family: "Silkscreen", monospace;
+  font-size: 10px;
+  color: rgba(247, 241, 229, 0.65);
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Reveal Portrait Modal (responsive inside Game Boy LCD!) */
+.reveal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 24, 36, 0.82);
+  display: grid;
+  place-items: center;
+  z-index: 45;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.reveal-frame {
+  background: #3A2E4D;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 6px 0 var(--ink);
+  max-width: 88%;
+  max-height: 92%;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#reveal-portrait {
+  width: min(148px, 38vw);
+  max-height: 148px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #FFF3C4;
+}
+
+.reveal-caption {
+  margin-top: 8px;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.reveal-sub {
+  margin-top: 6px;
+  font-family: "Silkscreen", monospace;
+  font-size: 10px;
+  color: var(--gold);
+}
+
+/* Touch Controls */
+.touch-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.touch-left,
+.touch-right {
+  display: flex;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.touch-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  border: 3px solid var(--ink);
+  background: rgba(247, 241, 229, 0.22);
+  color: var(--cream);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 4px 0 rgba(31, 24, 36, 0.7);
+}
+
+.touch-btn:active,
+.touch-btn.pressed {
+  background: rgba(244, 211, 94, 0.55);
+  color: var(--ink);
+  transform: translateY(2px);
+}
+
+.jump-btn {
+  width: 68px;
+  height: 68px;
+  background: rgba(244, 211, 94, 0.35);
+}
+
+.action-btn {
+  background: rgba(217, 78, 103, 0.85);
+  color: var(--cream);
+  font-family: "Press Start 2P", monospace;
+  font-size: 18px;
+  animation: pulseHint 1s infinite;
+}
+
+/* ---------- ENDING SCENE ---------- */
+#scene-ending {
+  background: linear-gradient(180deg, #2A2139 0%, #1F1824 100%);
+  overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+
+.ending-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.ending-badge {
+  display: inline-block;
+  font-family: "Silkscreen", monospace;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #6B9E5C;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.ending-title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 28px;
+  margin: 4px 0 2px;
+}
+
+.ending-sub {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 14px;
+  margin: 0;
+  color: rgba(247, 241, 229, 0.72);
+}
+
+.card-preview-frame {
+  width: 100%;
+  max-width: 270px;
+  aspect-ratio: 9 / 16;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 0 var(--ink);
+  background: #2A2139;
+}
+
+#ig-card-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ending-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.share-feedback {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 13px;
+  color: var(--gold);
+  margin: 2px 0 0;
+}
+
+/* Iris Wipe */
+.iris-wipe {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.iris-wipe.active {
+  opacity: 1;
+}

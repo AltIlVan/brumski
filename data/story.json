@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "birthdayName": "Bram",
+    "age": 22,
+    "date": "29 Desember 2004",
+    "cardSubtitle": "quest: nyari naqi — selesai"
+  },
+  "customize": {
+    "hair": [
+      { "id": "short", "label": "Pendek" },
+      { "id": "messy", "label": "Acak" },
+      { "id": "side", "label": "Belah" }
+    ],
+    "acc": [
+      { "id": "none", "label": "Polos" },
+      { "id": "glasses", "label": "Kacamata" },
+      { "id": "cap", "label": "Topi" }
+    ],
+    "shirt": [
+      { "id": "cream", "label": "Krem" },
+      { "id": "green", "label": "Sage" },
+      { "id": "plum", "label": "Gelap" }
+    ],
+    "expr": [
+      { "id": "flat", "label": "Datar" },
+      { "id": "smirk", "label": "Ngeselin" },
+      { "id": "sleepy", "label": "Mager" }
+    ]
+  },
+  "chat": {
+    "notification": "eh naqi kok tbtb ilang ya, centang 1 smua, udah berjam2",
+    "steps": [
+      { "from": "farell", "text": "bram", "delay": 500 },
+      { "from": "farell", "text": "eh naqi kok tbtb ilang ya, centang 1 smua, udah berjam2", "delay": 700 },
+      { "from": "farell", "text": "lu terakhir liat dia ga", "delay": 700 },
+      {
+        "choices": [
+          { "text": "ga tau", "reply": "ga tau", "reaction": "yailah singkat bgt jir, bantu cek ke rmhnya kek" },
+          { "text": "tidur kali", "reply": "tidur kali", "reaction": "ya ga mungkin sampe malem gini bram, panik dikit kek" },
+          { "text": "o", "reply": "o", "reaction": "bener2 ya lu drytext bgt. serius ini naqi ilang" }
+        ]
+      },
+      { "from": "farell", "text": "eh btw lipstik merah tuh nempel bgt ya di gelas", "delay": 750, "deleteAfter": 950 },
+      { "from": "farell", "text": "abaikan", "delay": 450 },
+      { "from": "farell", "text": "salah kirim ke grup keluarga", "delay": 650 },
+      { "from": "farell", "text": "cepetan keluar rumah bram, kita ketemu di depan rumah naqi", "delay": 850 },
+      {
+        "choices": [
+          { "text": "y", "reply": "y", "reaction": "yaudah ati-ati di jalan" },
+          { "text": "otw (mager)", "reply": "otw (mager)", "reaction": "jgn mager, buruan" }
+        ]
+      }
+    ]
+  },
+  "respawnLines": [
+    "yaelah jatuh.",
+    "santai, ulang lagi.",
+    "kurang jauh loncatnya.",
+    "gapapa, ga ada yg liat."
+  ],
+  "stage1": {
+    "title": "DEPAN RUMAH",
+    "intro": [
+      { "speaker": "bram", "name": "Bram", "text": "kok jadi gini jir depan rumahku" },
+      { "speaker": "bram", "name": "Bram", "text": "ada saluran air gede amat, ngobrol sm tika dulu kali." }
+    ],
+    "clue": {
+      "toast": "Clue 1/2: Struk minimarket (wig + lem bulu mata)",
+      "dialog": [
+        { "speaker": "bram", "name": "Bram", "text": "struk siapa nih? beli wig sintetis sm lem bulu mata." },
+        { "speaker": "bram", "name": "Bram", "text": "nyasar di gorong-gorong lagi. aneh." }
+      ]
+    },
+    "pipePickup": {
+      "toast": "Dapat Pipa Utama! Naik tangga di belakang.",
+      "dialog": [
+        { "speaker": "bram", "name": "Bram", "text": "ketemu nih pipanya. tinggal naik lewat tangga belakang." }
+      ]
+    },
+    "tikaNeedPipe": [
+      { "speaker": "tika", "name": "Tika", "text": "eh bram! jalannya kepotong saluran air nih." },
+      { "speaker": "tika", "name": "Tika", "text": "anak tekling siap pasangin jembatan pipa, tapi 1 pipa utama jatuh ke bawah." },
+      { "speaker": "tika", "name": "Tika", "text": "turun lewat lubang gorong-gorong kiri ya, naik lagi lewat tangga belakang." },
+      { "speaker": "bram", "name": "Bram", "text": "nyuruh bgt. y udah." }
+    ],
+    "tikaWaiting": [
+      { "speaker": "tika", "name": "Tika", "text": "pipanya masih di gorong-gorong kiri bram, hati-hati turunnya." }
+    ],
+    "tikaBuild": [
+      { "speaker": "bram", "name": "Bram", "text": "nih tik pipanya." },
+      { "speaker": "tika", "name": "Tika", "text": "makasih bram! sini aku sambungin..." },
+      { "speaker": "tika", "name": "Tika", "text": "beres! standar teknik lingkungan dong. silakan lewat." }
+    ],
+    "tikaRepeat": [
+      { "speaker": "tika", "name": "Tika", "text": "sana jalan, jangan lelet. farell udah duluan tuh." }
+    ]
+  },
+  "stage2": {
+    "title": "JALAN SENJA",
+    "intro": [
+      { "speaker": "bram", "name": "Bram", "text": "rumah naqi jadi kastil? niat bgt anak arsitek." }
+    ],
+    "terminalHint": [
+      { "speaker": "bram", "name": "Bram", "text": "layar terminal sifo: \"SERVER GERBANG LOCKED\"." },
+      { "speaker": "bram", "name": "Bram", "text": "urutan boot node: B → A → C." }
+    ],
+    "switchWrong": "ERROR 400: urutan node salah! ulang: B → A → C",
+    "switchOk": "ACCESS GRANTED: gerbang kastil terbuka!",
+    "clue": {
+      "toast": "Clue 2/2: Tutup lipstik gliter di dekat terminal",
+      "dialog": [
+        { "speaker": "bram", "name": "Bram", "text": "tutup lipstik gliter. punya naqi apa?" }
+      ]
+    },
+    "gateLocked": "Gerbang terkunci! Aktifkan 3 node sifo (B → A → C).",
+    "farellFirst": [
+      { "speaker": "farell", "name": "Farell", "text": "bram! gerbangnya ngunci, anak sifo lagi nge-debug node B→A→C nih." },
+      { "speaker": "farell", "name": "Farell", "text": "ambil dulu senter lilin, dalem kastil naqi gelap bgt." },
+      { "speaker": "farell", "name": "Farell", "text": "gue duluan ngecek pintu belakang ya, jaga-jaga." },
+      { "speaker": "bram", "name": "Bram", "text": "oke." }
+    ],
+    "farellRepeat": [
+      { "speaker": "farell", "name": "Farell", "text": "kalo gerbang udh kebuka, buruan masuk." }
+    ]
+  },
+  "stage3": {
+    "title": "KASTIL NAQI",
+    "intro": [
+      { "speaker": "bram", "name": "Bram", "text": "sunyi bgt jir. denah kastilnya lebay bener." },
+      { "speaker": "bram", "name": "Bram", "text": "bentar, itu ada yg meringkuk di lantai?" }
+    ],
+    "revealCaption": "Farell (Full Makeup)",
+    "revealDialog": [
+      { "speaker": "bram", "name": "Bram", "text": "kok kamu gituin aku jir wkwk" },
+      { "speaker": "farell_makeup", "name": "Farell", "text": "hehe surprise bram," }
+    ],
+    "partyDialog": [
+      { "speaker": "naqi", "name": "Naqi", "text": "happy birthday bram! 22 nih cie." },
+      { "speaker": "tika", "name": "Tika", "text": "selamat ulang tahun bram! sehat-sehat terus ya." },
+      { "speaker": "naqi", "name": "Naqi", "text": "keren kan desain kastilnya? anak arsitek gitu loh." },
+      { "speaker": "bram", "name": "Bram", "text": "kamu ngapain dress up jadi naqi niat bgt make make up" },
+      { "speaker": "farell_makeup", "name": "Farell", "text": "gapapa totalitas muah" },
+      { "speaker": "tika", "name": "Tika", "text": "dia latihan eyeliner dari sore bram..." },
+      { "speaker": "naqi", "name": "Naqi", "text": "nah tuh udh 22, jangan drytext terus ya bram." }
+    ]
+  }
+}
