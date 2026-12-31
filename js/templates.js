@@ -161,9 +161,12 @@ export function renderTemplateFrame(outCanvas, tplId, config, story, bramOpts, s
     // Full-bleed warm yellow diagonal gradient flow (no boxy inner frame!)
     const gradColors = ['#FFD530', '#FFE066', '#FFC145', '#FF9F68', '#FFD530', '#F4D35E'];
     const bgGrad = octx.createLinearGradient(0, 0, W, H);
-    const offset = Math.floor(t * 2);
+    const safeT = Number.isFinite(t) && t >= 0 ? t : 0;
+    const len = gradColors.length;
+    const offset = Math.floor(safeT * 2);
     for (let i = 0; i <= 5; i++) {
-      bgGrad.addColorStop(i / 5, gradColors[(i + offset) % gradColors.length]);
+      const idx = ((i + offset) % len + len) % len;
+      bgGrad.addColorStop(i / 5, gradColors[idx]);
     }
     octx.fillStyle = bgGrad;
     octx.fillRect(0, 0, W, H);

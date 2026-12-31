@@ -156,7 +156,8 @@ function setupEndingUI(useDummy = false) {
   let startTime = performance.now();
   const loop = (now) => {
     try {
-      const t = ((now - startTime) / 1000) % 7.5;
+      const elapsed = Math.max(0, (now - startTime) / 1000);
+      const t = elapsed % 7.5;
       drawAt(t);
     } catch (err) {
       shareFeedback.textContent = `Render error: ${err.message}`;
